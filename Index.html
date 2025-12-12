@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles, Users, Send, Download, Volume2, Copy, CheckCircle2, Trash2, BarChart3, RefreshCw, Share2, Zap, TrendingUp } from 'lucide-react';
 
@@ -67,7 +68,7 @@ export default function CrowdWordCloud() {
       setSessionId(newSessionId);
       setSessionName(name);
       setMode('host');
-      showNotification(`âœ¨ Session created! Share ID: ${newSessionId}`);
+      showNotification(`✨ Session created! Share ID: ${newSessionId}`);
     } catch (error) {
       alert('Error creating session. Please try again.');
       console.error('Session creation error:', error);
@@ -78,7 +79,7 @@ export default function CrowdWordCloud() {
     const cleanId = sid.trim().toUpperCase();
     
     if (!cleanId) {
-      showNotification('âŒ Please enter a valid session ID');
+      showNotification('❌ Please enter a valid session ID');
       setIsJoining(false);
       return;
     }
@@ -97,15 +98,15 @@ export default function CrowdWordCloud() {
         setSessionId(cleanId);
         setSessionName(data.sessionName || 'Word Cloud Session');
         setMode('audience');
-        showNotification('âœ¨ Successfully joined session!');
+        showNotification('✨ Successfully joined session!');
         console.log('Successfully joined session');
       } else {
-        showNotification('âŒ Session not found. Please check the Session ID and try again.');
+        showNotification('❌ Session not found. Please check the Session ID and try again.');
         console.log('Session not found');
       }
     } catch (error) {
       console.error('Join error:', error);
-      showNotification('âŒ Session not found. Please check the Session ID.');
+      showNotification('❌ Session not found. Please check the Session ID.');
     } finally {
       setIsJoining(false);
     }
@@ -125,13 +126,13 @@ export default function CrowdWordCloud() {
       await window.storage.set(`session:${sessionId}`, JSON.stringify(data), true);
       setUserWord('');
       setIsSubmitted(true);
-      showNotification('âœ¨ Thank you! Your word has been submitted.');
+      showNotification('✨ Thank you! Your word has been submitted.');
       loadWords();
       
       // Play success sound
       playSound(800, 100);
     } catch (error) {
-      showNotification('âŒ Error submitting word. Please try again.');
+      showNotification('❌ Error submitting word. Please try again.');
     }
   };
 
@@ -167,14 +168,14 @@ Focus on the collective voice and shared experience.`
       const data = await response.json();
       const summaryText = data.content[0].text;
       setSummary(summaryText);
-      showNotification('âœ¨ Summary generated successfully!');
+      showNotification('✨ Summary generated successfully!');
       
       // Auto-play narration
       setTimeout(() => playNarration(summaryText), 500);
       
     } catch (error) {
       setSummary('Unable to generate summary at this moment. Please try again.');
-      showNotification('âŒ Error generating summary.');
+      showNotification('❌ Error generating summary.');
     } finally {
       setIsGenerating(false);
     }
@@ -209,7 +210,7 @@ Focus on the collective voice and shared experience.`
   const copyLink = () => {
     navigator.clipboard.writeText(audienceLink);
     setCopied(true);
-    showNotification('ðŸ”— Link copied to clipboard!');
+    showNotification('🔗 Link copied to clipboard!');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -222,9 +223,9 @@ Focus on the collective voice and shared experience.`
         await window.storage.set(`session:${sessionId}`, JSON.stringify(data), true);
         setWords([]);
         setSummary('');
-        showNotification('ðŸ—‘ï¸ Session cleared successfully!');
+        showNotification('🗑️ Session cleared successfully!');
       } catch (error) {
-        showNotification('âŒ Error clearing session.');
+        showNotification('❌ Error clearing session.');
       }
     }
   };
@@ -247,7 +248,7 @@ Focus on the collective voice and shared experience.`
     a.href = url;
     a.download = `wordcloud-${sessionId}.json`;
     a.click();
-    showNotification('ðŸ“¥ Data exported successfully!');
+    showNotification('📥 Data exported successfully!');
   };
 
   const wordFrequency = words.reduce((acc, word) => {
@@ -332,7 +333,7 @@ Focus on the collective voice and shared experience.`
                   if (input && input.value.trim()) {
                     joinSession(input.value.trim());
                   } else {
-                    showNotification('âŒ Please enter a session ID');
+                    showNotification('❌ Please enter a session ID');
                   }
                 }}
                 disabled={isJoining}
@@ -344,7 +345,7 @@ Focus on the collective voice and shared experience.`
           </div>
 
           <div className="mt-8 text-center text-gray-500 text-sm">
-            <p>ðŸ”’ Secure â€¢ âš¡ Real-time â€¢ ðŸŽ¯ No Registration Required</p>
+            <p>🔒 Secure • ⚡ Real-time • 🎯 No Registration Required</p>
           </div>
         </div>
 
@@ -393,7 +394,7 @@ Focus on the collective voice and shared experience.`
                 onClick={() => {
                   navigator.clipboard.writeText(sessionId);
                   setCopied(true);
-                  showNotification('ðŸ“‹ Session ID copied!');
+                  showNotification('📋 Session ID copied!');
                   setTimeout(() => setCopied(false), 2000);
                 }}
                 className="flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-4 py-2 rounded-lg transition-all transform hover:scale-105 text-sm"
@@ -473,5 +474,282 @@ Focus on the collective voice and shared experience.`
                 onClick={() => {
                   navigator.clipboard.writeText(sessionId);
                   setCopied(true);
-                  showNotification('ðŸ“‹ Session ID copied to clipboard!');
-                  setTimeout(() 
+                  showNotification('📋 Session ID copied to clipboard!');
+                  setTimeout(() => setCopied(false), 2000);
+                }}
+                className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-6 py-4 rounded-xl transition-all transform hover:scale-105 flex items-center gap-2"
+              >
+                {copied ? <CheckCircle2 className="w-6 h-6" /> : <Copy className="w-6 h-6" />}
+                <span className="font-bold">{copied ? 'Copied!' : 'Copy'}</span>
+              </button>
+            </div>
+            <div className="mt-4 bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-4">
+              <p className="text-cyan-300 text-sm">
+                <strong>📝 Instructions for audience:</strong><br/>
+                1. Ask Claude to create this same word cloud game<br/>
+                2. Click "Join Session"<br/>
+                3. Enter the Session ID: <code className="bg-black/30 px-2 py-1 rounded">{sessionId}</code><br/>
+                4. Submit their feedback word
+              </p>
+            </div>
+          </div>
+
+          {/* Main Content */}
+          <div className="grid lg:grid-cols-3 gap-6 mb-6">
+            {/* Word Cloud */}
+            <div className="lg:col-span-2 bg-gradient-to-br from-gray-900 to-gray-800 border-2 border-cyan-500/30 rounded-2xl p-6">
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-2xl font-bold text-cyan-400 flex items-center gap-2">
+                  <Sparkles className="w-6 h-6" />
+                  Live Word Cloud
+                </h2>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                  <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full font-bold text-sm">
+                    {words.length}
+                  </span>
+                </div>
+              </div>
+              
+              <div className="relative h-96 bg-black/30 rounded-xl p-6 overflow-hidden border border-cyan-500/20">
+                {wordCloudData.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center h-full text-gray-500">
+                    <Users className="w-16 h-16 mb-4 animate-pulse" />
+                    <p className="text-xl">Waiting for audience feedback...</p>
+                    <p className="text-sm mt-2">Share the link to get started</p>
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap justify-center items-center gap-4 h-full content-center">
+                    {wordCloudData.map((word, i) => (
+                      <span
+                        key={i}
+                        className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400 hover:scale-110 transition-transform cursor-pointer animate-fade-in"
+                        style={{
+                          fontSize: `${word.size}px`,
+                          animationDelay: `${i * 0.05}s`,
+                          textShadow: '0 0 20px rgba(34, 211, 238, 0.3)'
+                        }}
+                        title={`${word.text}: ${word.count} times`}
+                      >
+                        {word.text}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* AI Summary */}
+            <div className="bg-gradient-to-br from-gray-900 to-gray-800 border-2 border-cyan-500/30 rounded-2xl p-6">
+              <h2 className="text-2xl font-bold text-cyan-400 mb-4 flex items-center gap-2">
+                <Sparkles className="w-6 h-6 animate-pulse" />
+                AI Summary
+              </h2>
+              
+              <button
+                onClick={generateSummary}
+                disabled={isGenerating || words.length === 0}
+                className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:from-gray-700 disabled:to-gray-800 text-white px-6 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 disabled:scale-100 disabled:cursor-not-allowed mb-4 flex items-center justify-center gap-3 shadow-lg"
+              >
+                {isGenerating ? (
+                  <>
+                    <RefreshCw className="w-5 h-5 animate-spin" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-5 h-5" />
+                    Generate
+                  </>
+                )}
+              </button>
+
+              {summary && (
+                <div className="space-y-4">
+                  <div className="bg-black/30 border border-cyan-500/20 rounded-xl p-4 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-400 to-blue-500"></div>
+                    <p className="text-gray-200 leading-relaxed">{summary}</p>
+                  </div>
+                  
+                  <button
+                    onClick={() => playNarration(summary)}
+                    className="w-full flex items-center justify-center gap-2 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 px-4 py-3 rounded-lg transition-all"
+                  >
+                    <Volume2 className="w-5 h-5" />
+                    Play Narration
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Top Words & Recent */}
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-gradient-to-br from-gray-900 to-gray-800 border-2 border-cyan-500/30 rounded-2xl p-6">
+              <h3 className="text-xl font-bold text-cyan-400 mb-4">Top 5 Words</h3>
+              <div className="space-y-3">
+                {topWords.map((word, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="text-2xl font-bold text-cyan-500 w-8">{i + 1}</div>
+                    <div className="flex-1 bg-black/30 rounded-lg p-3 border border-cyan-500/20">
+                      <div className="flex justify-between items-center">
+                        <span className="text-white font-bold">{word.text}</span>
+                        <span className="bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full text-sm font-bold">
+                          {word.count}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-gradient-to-br from-gray-900 to-gray-800 border-2 border-cyan-500/30 rounded-2xl p-6">
+              <h3 className="text-xl font-bold text-cyan-400 mb-4">Recent Submissions</h3>
+              <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto">
+                {words.slice(-30).reverse().map((word, i) => (
+                  <span
+                    key={i}
+                    className="bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 px-3 py-1 rounded-lg text-sm animate-fade-in"
+                  >
+                    {word.text}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <style>{`
+          @keyframes fade-in {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+          }
+          @keyframes slide-in {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+          }
+          @keyframes slide-down {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+          }
+          .animate-fade-in { animation: fade-in 0.5s ease-out; }
+          .animate-slide-in { animation: slide-in 0.3s ease-out; }
+          .animate-slide-down { animation: slide-down 0.3s ease-out; }
+        `}</style>
+      </div>
+    );
+  }
+
+  // Audience Mode
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-blue-950 flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Notification */}
+      {notification && (
+        <div className="fixed top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-3 rounded-lg shadow-2xl z-50 animate-slide-in">
+          {notification}
+        </div>
+      )}
+
+      {/* Animated background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/3 left-1/3 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/3 right-1/3 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-700"></div>
+      </div>
+
+      <div className="max-w-2xl w-full relative z-10">
+        <div className="bg-gradient-to-br from-gray-900 to-gray-800 border-2 border-cyan-500/30 rounded-2xl p-8 shadow-2xl">
+          <div className="text-center mb-8">
+            <div className="relative inline-block mb-4">
+              <Sparkles className="w-20 h-20 text-cyan-400 animate-pulse" />
+              <div className="absolute inset-0 bg-cyan-400 blur-xl opacity-50"></div>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-2">
+              Share Your Feedback
+            </h1>
+            <p className="text-gray-400 text-lg">Express yourself in one powerful word</p>
+          </div>
+
+          {!isSubmitted ? (
+            <>
+              <div className="mb-6">
+                <input
+                  type="text"
+                  value={userWord}
+                  onChange={(e) => setUserWord(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && submitWord()}
+                  placeholder="amazing • excited • inspired • grateful..."
+                  maxLength={30}
+                  className="w-full bg-black/50 border-2 border-cyan-500/30 focus:border-cyan-500 text-white text-2xl px-6 py-4 rounded-xl outline-none transition-all text-center font-bold placeholder-gray-600"
+                />
+                <p className="text-gray-500 text-sm mt-2 text-center">
+                  {userWord.length}/30 characters
+                </p>
+              </div>
+
+              <button
+                onClick={submitWord}
+                disabled={!userWord.trim()}
+                className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:from-gray-700 disabled:to-gray-800 text-white px-8 py-5 rounded-xl font-bold text-xl transition-all transform hover:scale-105 disabled:scale-100 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-lg hover:shadow-cyan-500/50"
+              >
+                <Send className="w-6 h-6" />
+                Submit Your Word
+              </button>
+            </>
+          ) : (
+            <div className="text-center py-8">
+              <CheckCircle2 className="w-20 h-20 text-green-500 mx-auto mb-4 animate-bounce" />
+              <h2 className="text-2xl font-bold text-white mb-2">Thank You!</h2>
+              <p className="text-gray-400 mb-6">Your feedback has been recorded</p>
+              <button
+                onClick={() => setIsSubmitted(false)}
+                className="bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-400 px-6 py-3 rounded-lg transition-all"
+              >
+                Submit Another Word
+              </button>
+            </div>
+          )}
+
+          <div className="mt-8 pt-8 border-t border-cyan-500/20">
+            <h3 className="text-lg font-bold text-cyan-400 mb-4 text-center flex items-center justify-center gap-2">
+              <TrendingUp className="w-5 h-5" />
+              Live Feed ({words.length} words)
+            </h3>
+            <div className="flex flex-wrap justify-center gap-2 max-h-32 overflow-y-auto">
+              {words.slice(-15).reverse().map((word, i) => (
+                <span
+                  key={i}
+                  className="bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 px-4 py-2 rounded-lg text-sm font-medium animate-fade-in"
+                  style={{ animationDelay: `${i * 0.05}s` }}
+                >
+                  {word.text}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <button
+          onClick={() => setMode('select')}
+          className="mt-6 w-full bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition-all"
+        >
+          Leave Session
+        </button>
+      </div>
+
+      <style>{`
+        @keyframes fade-in {
+          from { opacity: 0; transform: translateY(-10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slide-in {
+          from { transform: translate(-50%, -100%); opacity: 0; }
+          to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .animate-fade-in { animation: fade-in 0.5s ease-out; }
+        .animate-slide-in { animation: slide-in 0.3s ease-out; }
+        .delay-700 { animation-delay: 700ms; }
+      `}</style>
+    </div>
+  );
+}
